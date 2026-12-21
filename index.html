@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Músicas do videokê</title>
+<meta name="claude:search" content="Catálogo das músicas de um aparelho de videokê, com mais de cinco mil canções. Dá para buscar pelo artista, música, trecho da letra ou código, ou navegar de A a Z por artistas e por títulos. Cada pessoa guarda suas favoritas e coloca músicas numa fila compartilhada que todos veem ao vivo, com nome, música e código. Parece um songbook ou catálogo de karaokê.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,700;62..125,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0812);--band:light-dark(#b0123f,#2c0b1c);--ink:light-dark(#1a0a12,#fbeef2);--soft:light-dark(#6b5560,#c9a9b6);--line:light-dark(#efdfe5,#3a1527);--acc:light-dark(#b0123f,#ff5a7e);--tint:light-dark(#fbeff3,#2a0c1b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+header{background:var(--band);color:#fff;padding:20px max(4vw,16px) 0}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:clamp(28px,6vw,42px);line-height:1.05;margin:0 0 14px;font-weight:800;font-stretch:112%;display:flex;align-items:center;gap:12px}
+h1 svg{width:.9em;height:.9em;flex:none}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+nav button{min-height:54px;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:clamp(13px,3.4vw,17px);cursor:pointer;line-height:1.1;padding:6px 4px}
+nav button small{display:block;font-size:12px;font-weight:500;opacity:.85}
+nav button[aria-selected=true]{background:var(--bg);color:var(--acc)}
+main{padding:16px max(4vw,16px) 40px}
+.sbox{position:relative;margin-bottom:6px}
+#q{width:100%;font:inherit;font-size:20px;padding:14px 52px 14px 18px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);outline:none}
+#q:focus{border-color:var(--acc)}
+#q::-webkit-search-cancel-button{display:none}
+#clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--soft);font-size:26px;cursor:pointer;display:none}
+#clr.on{display:block}
+.hint{color:var(--soft);font-size:15px;margin:4px 0 0}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin:0 0 14px}
+.abc button{min-height:46px;border:0;border-radius:10px;background:var(--tint);font-weight:800;font-size:19px;cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--acc);color:#fff}
+.abc button:disabled{opacity:.3;cursor:default}
+button:focus-visible,#q:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#info{color:var(--soft);font-size:15px;margin:10px 0 4px}
+h2{font-size:clamp(26px,5vw,36px);line-height:1.05;margin:4px 0 2px;font-weight:800;font-stretch:105%}
+.back{border:0;background:none;color:var(--acc);font-weight:700;font-size:17px;min-height:44px;padding:0;cursor:pointer}
+ul{list-style:none;margin:0;padding:0}
+.res{display:grid;grid-template-columns:clamp(84px,22vw,124px) minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cod{font-weight:800;font-stretch:90%;font-size:clamp(28px,7vw,38px);line-height:1;color:var(--acc);font-variant-numeric:tabular-nums;text-align:right;width:100%;white-space:nowrap;font-size:clamp(26px,6.5vw,36px);background:none;border:0;padding:6px 4px;cursor:pointer;border-radius:8px}
+.t{font-weight:700;font-size:17px;line-height:1.2}
+.a{font-size:15px;margin-top:3px;line-height:1.5}
+.ar{border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;text-decoration-thickness:2px;cursor:pointer;text-align:left}
+.ar:hover{text-decoration-color:var(--acc)}
+.feat{color:var(--soft)}
+.l{color:var(--soft);font-size:14px;font-style:italic;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg{font-size:13px;color:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-left:6px;font-weight:500;vertical-align:1px}
+.add{display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;min-height:48px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-size:12px;font-weight:700;cursor:pointer;line-height:1;gap:2px}
+.add svg{width:20px;height:20px}
+.fav{width:44px;height:44px;border:0;background:none;cursor:pointer;color:var(--soft);border-radius:10px}
+.fav svg{width:24px;height:24px}
+.fav[aria-pressed=true]{color:var(--acc)}
+.fav[aria-pressed=true] path{fill:currentColor}
+.art{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:10px 4px;border:0;border-bottom:1px solid var(--line);background:none;cursor:pointer;text-align:left;font-size:18px;font-weight:700}
+.art span{color:var(--soft);font-weight:500;font-size:15px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.chips button{min-height:44px;padding:6px 14px;border-radius:999px;border:2px solid var(--acc);background:none;color:var(--acc);font-weight:700;cursor:pointer}
+mark{background:light-dark(#ffe0e8,#5a1734);color:inherit;border-radius:3px}
+#more{display:block;margin:20px auto;font-weight:700;min-height:48px;padding:10px 26px;border-radius:12px;border:2px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+#more[hidden]{display:none}
+.empty{padding:36px 0;text-align:center;color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+.qi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px 12px;border-bottom:1px solid var(--line)}
+.qi.now{background:var(--tint);border-radius:14px;border:0;margin-bottom:6px}
+.qn{font-weight:800;font-size:22px;color:var(--soft);min-width:1.6ch;text-align:center}
+.qi.now .qn{color:var(--acc)}
+.who{font-weight:800;font-size:20px;line-height:1.15}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:3px}
+.qs{font-size:15px;margin-top:2px}
+.qc{font-weight:800;font-stretch:90%;font-size:clamp(28px,7vw,40px);color:var(--acc);line-height:1;font-variant-numeric:tabular-nums}
+.done{grid-column:2/4;justify-self:start;min-height:44px;padding:6px 16px;border-radius:10px;border:2px solid var(--line);background:none;font-weight:700;cursor:pointer;color:var(--ink)}
+.note{background:var(--tint);border-radius:12px;padding:12px 14px;font-size:15px;margin:6px 0 10px}
+.dlg{position:fixed;inset:0;background:rgba(20,4,12,.55);display:grid;place-items:end center;z-index:20;padding:16px}
+.dlg[hidden]{display:none}
+.dlg>div{background:var(--bg);color:var(--ink);border-radius:18px;padding:20px;width:100%;max-width:460px;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.dlg h3{margin:0 0 4px;font-size:22px}
+.dlg label{display:block;font-weight:700;margin:14px 0 6px}
+#nome,.inp{width:100%;font:inherit;font-size:20px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+#nome:focus,.inp:focus{border-color:var(--acc);outline:none}
+.row{display:flex;gap:10px;margin-top:16px}
+.row button{flex:1;min-height:50px;border-radius:12px;font-weight:800;font-size:17px;cursor:pointer;border:2px solid var(--acc)}
+#ok,#lok{background:var(--acc);color:#fff}
+#cancel,#lcancel{background:none;color:var(--acc)}
+@media(min-width:600px){.dlg{place-items:center}}
+.err{color:var(--acc);font-weight:700;min-height:1.2em;margin:8px 0 0}
+#host{margin-top:10px}
+#host button{border:0;background:none;color:var(--acc);font-weight:700;text-decoration:underline;min-height:44px;cursor:pointer;font-size:14px}
+footer{color:var(--soft);font-size:13px;text-align:center;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg>Músicas do videokê</h1>
+<nav role="tablist" id="tabs">
+<button role="tab" data-v="busca" aria-selected="true">Buscar</button>
+<button role="tab" data-v="artistas" aria-selected="false">Artistas<small>A a Z</small></button>
+<button role="tab" data-v="musicas" aria-selected="false">Músicas<small>A a Z</small></button>
+<button role="tab" data-v="fav" aria-selected="false">Favoritas<small>só sua</small></button>
+<button role="tab" data-v="fila" aria-selected="false">Fila<small id="fq">de todos</small></button>
+</nav>
+</div></header>
+<main><div class="wrap">
+<div id="pBusca">
+<div class="sbox"><input id="q" type="search" autocomplete="off" placeholder="Artista, música ou código" aria-label="Buscar"><button id="clr" aria-label="Limpar busca">×</button></div>
+<p class="hint">Ex.: evidências · Bruno Mars · 4920 · um pedaço da letra</p>
+<div id="artHits" class="chips"></div>
+</div>
+<div id="pAbc" hidden><div class="abc" id="abc"></div></div>
+<div id="pHead"></div>
+<p id="info">Carregando músicas…</p>
+<div id="out"></div>
+<button id="more" hidden>Mostrar mais</button>
+</div></main>
+<footer>Toque no código para copiar · Favoritas ficam só no seu celular, a fila aparece para todos · Toque no nome do artista para ver todas as músicas dele · Lista do aparelho A7D883AP<div id="host"></div></footer>
+<div id="dlg" class="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dlgT"><div>
+<h3 id="dlgT">Colocar na fila</h3>
+<div id="dlgS" class="qs"></div>
+<label for="nome">Quem vai cantar?</label>
+<input id="nome" maxlength="40" autocomplete="off" placeholder="Seu nome">
+<div class="row"><button id="cancel">Cancelar</button><button id="ok">Pôr na fila</button></div>
+</div></div>
+<div id="ldlg" hidden role="dialog" aria-modal="true" aria-labelledby="lT" class="dlg"><div>
+<h3 id="lT">Entrar como anfitrião</h3>
+<div class="qs">Só o anfitrião pode tirar músicas da fila.</div>
+<form id="lform">
+<label for="lmail">E-mail</label><input id="lmail" class="inp" type="email" autocomplete="username" required>
+<label for="lpass">Senha</label><input id="lpass" class="inp" type="password" autocomplete="current-password" required>
+<p id="lerr" class="err" role="alert"></p>
+<div class="row"><button type="button" id="lcancel">Cancelar</button><button type="submit" id="lok">Entrar</button></div>
+</form></div></div>
+<div id="toast" role="status"></div>
+<script src="config.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LANG={EUA:'Inglês',ITA:'Italiano',ESP:'Espanhol',FRA:'Francês'};
+const LETTERS='#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const letterOf=s=>{const c=norm(s).replace(/^[^a-z0-9]+/,'')[0]||'#';return c>='a'&&c<='z'?c.toUpperCase():'#'};
+const cmp=(a,b)=>a.localeCompare(b,'pt-BR',{sensitivity:'base'});
+const STEP=80;
+let songs=[],artists=new Map(),rows=[],shown=0,terms=[],view='busca',letA='A',letM='A',artist=null,favs=new Set();
+try{favs=new Set(JSON.parse(localStorage.getItem('vk-favs')||'[]'))}catch(e){}
+try{const s=JSON.parse(localStorage.getItem('vk-ui')||'{}');letA=s.a||'A';letM=s.m||'A'}catch(e){}
+const saveUI=()=>{try{localStorage.setItem('vk-ui',JSON.stringify({a:letA,m:letM}))}catch(e){}};
+const saveFavs=()=>{try{localStorage.setItem('vk-favs',JSON.stringify([...favs]))}catch(e){}};
+const plus='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 6h11M4 12h11M4 18h7M18 14v8M14 18h8"/></svg>';
+const star='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
+function hl(text,ts){
+  if(!ts.length)return esc(text);
+  const n=norm(text),m=[];
+  for(const t of ts){const i=n.indexOf(t);if(i>=0)m.push([i,i+t.length])}
+  m.sort((a,b)=>a[0]-b[0]);let r='',p=0;
+  for(const[a,b]of m){if(a<p)continue;r+=esc(text.slice(p,a))+'<mark>'+esc(text.slice(a,b))+'</mark>';p=b}
+  return r+esc(text.slice(p));
+}
+function songRow(s){
+  // in an artist's page, show the other artists as "com ..."
+  let who;
+  if(artist&&s.p.includes(artist)){
+    const o=s.p.filter(p=>p!==artist);
+    who=o.length?`<span class="feat">com </span>${o.map(p=>`<button class="ar" data-a="${esc(p)}">${hl(p,terms)}</button>`).join('<span class="feat">, </span>')}`:'';
+  }else if(s.p.length===1&&s.a!==s.p[0]){
+    who=`<button class="ar" data-a="${esc(s.p[0])}">${hl(s.a,terms)}</button>`;
+  }else{
+    who=s.p.map(p=>`<button class="ar" data-a="${esc(p)}">${hl(p,terms)}</button>`).join('<span class="feat"> e </span>');
+  }
+  return `<li class="res"><button class="cod" data-c="${s.c}" aria-label="Código ${s.c}, toque para copiar">${hl(String(s.c),terms)}</button><div><div class="t">${hl(s.t,terms)}${LANG[s.i]?`<span class="lg">${LANG[s.i]}</span>`:''}</div>${who?`<div class="a">${who}</div>`:''}${s.l?`<div class="l">“${hl(s.l,terms)}”</div>`:''}</div><button class="fav" data-f="${s.c}" aria-pressed="${favs.has(s.c)}" aria-label="Favorita">${star}</button><button class="add" data-q="${s.c}" aria-label="Colocar na fila">${plus}Fila</button></li>`;
+}
+const artRow=a=>`<li><button class="art" data-a="${esc(a)}">${esc(a)}<span>${artists.get(a).length} ${artists.get(a).length===1?'música':'músicas'}</span></button></li>`;
+let kind='songs';
+function paint(){
+  const part=rows.slice(shown,shown+STEP);
+  if(!shown)$('out').innerHTML='<ul id="list"></ul>';
+  $('list').insertAdjacentHTML('beforeend',part.map(kind==='songs'?songRow:artRow).join(''));
+  shown+=part.length;
+  $('more').hidden=shown>=rows.length;
+  $('more').textContent=`Mostrar mais (${(rows.length-shown).toLocaleString('pt-BR')} restantes)`;
+}
+function show(list,k,info,empty){
+  rows=list;kind=k;shown=0;$('info').textContent=info;
+  if(!list.length){$('out').innerHTML=`<p class="empty">${empty}</p>`;$('more').hidden=true;return}
+  paint();
+}
+const plural=(n,w)=>`${n.toLocaleString('pt-BR')} ${w}${n===1?'':'s'}`;
+function drawAbc(){
+  const cur=view==='artistas'?letA:letM;
+  const has=new Set(view==='artistas'?[...artists.keys()].map(letterOf):songs.map(s=>letterOf(s.t)));
+  $('abc').innerHTML=LETTERS.map(L=>`<button data-l="${L}" aria-pressed="${L===cur}" ${has.has(L)?'':'disabled'} aria-label="Letra ${L==='#'?'números':L}">${L}</button>`).join('');
+}
+function render(){
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===view&&!artist||(artist&&b.dataset.v===view)));
+  $('pBusca').hidden=view!=='busca'||!!artist;
+  $('pAbc').hidden=!(view==='artistas'||view==='musicas')||!!artist;
+  $('pHead').innerHTML='';$('artHits').innerHTML='';
+  if(artist){
+    terms=[];
+    const list=artists.get(artist)||[];
+    const back={busca:'Voltar para a busca',artistas:'Voltar para Artistas A–Z',musicas:'Voltar para Músicas A–Z',fav:'Voltar para Favoritas'}[view];
+    $('pHead').innerHTML=`<button class="back" id="back">← ${back}</button><h2>${esc(artist)}</h2>`;
+    const duo=list.filter(s=>s.p.length>1).length;
+    show(list,'songs',plural(list.length,'música')+(duo?` · ${duo} em dueto ou participação`:''),'');
+    return;
+  }
+  if(view==='busca')return search();
+  terms=[];
+  if(view==='artistas'){
+    drawAbc();
+    const list=[...artists.keys()].filter(a=>letterOf(a)===letA);
+    return show(list,'arts',`${plural(list.length,'artista')} com ${letA==='#'?'números':'a letra '+letA}`,'Nenhum artista.');
+  }
+  if(view==='musicas'){
+    drawAbc();
+    const list=songs.filter(s=>letterOf(s.t)===letM).sort((a,b)=>cmp(a.t,b.t));
+    return show(list,'songs',`${plural(list.length,'música')} com ${letM==='#'?'números':'a letra '+letM}`,'Nenhuma música.');
+  }
+  if(view==='fila')return drawQueue();
+  if(view==='fav'){
+    const list=songs.filter(s=>favs.has(s.c)).sort((a,b)=>cmp(a.t,b.t));
+    return show(list,'songs',list.length?plural(list.length,'favorita'):'','Nenhuma favorita ainda. Toque na estrela ao lado de uma música para guardar aqui.');
+  }
+}
+function search(){
+  const raw=$('q').value.trim();$('clr').classList.toggle('on',!!raw);
+  terms=norm(raw).split(/\s+/).filter(Boolean);
+  if(!terms.length){$('info').textContent='';$('out').innerHTML=`<p class="empty">Digite acima, ou toque em <b>Artistas A–Z</b> ou <b>Músicas A–Z</b> para ver a lista em ordem.</p>`;$('more').hidden=true;return}
+  const qn=terms.join(' ');
+  const am=[...artists.keys()].filter(a=>terms.every(t=>norm(a).includes(t))).sort((a,b)=>(norm(b).startsWith(qn)-norm(a).startsWith(qn))||artists.get(b).length-artists.get(a).length).slice(0,8);
+  $('artHits').innerHTML=am.map(a=>`<button data-a="${esc(a)}">${esc(a)} (${artists.get(a).length})</button>`).join('');
+  const sc=[];
+  for(const s of songs){
+    if(!terms.every(t=>s.k.includes(t)))continue;
+    let v=0;const cs=String(s.c);
+    if(cs===qn)v=1000;else if(/^\d+$/.test(qn)&&cs.startsWith(qn))v=500;
+    if(s.nt.startsWith(qn))v+=300;else if(s.nt.includes(qn))v+=150;
+    if(s.np.some(p=>p.startsWith(qn)))v+=200;else if(s.np.some(p=>p.includes(qn)))v+=100;
+    sc.push([v,s]);
+  }
+  sc.sort((a,b)=>b[0]-a[0]||cmp(a[1].t,b[1].t));
+  show(sc.map(x=>x[1]),'songs',sc.length?plural(sc.length,'música')+(sc.length===1?' encontrada':' encontradas'):'','Nada encontrado. Tente outra palavra, ou só o sobrenome do artista.');
+}
+let fs=null,fb=null,auth=null,isOwner=false,queue=[],qState='loading',pending=null;
+const qTime=t=>t?new Date(t).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'agora';
+function drawQueue(){
+  $('more').hidden=true;rows=[];kind='queue';
+  if(qState==='off'){$('info').textContent='';$('out').innerHTML='<p class="empty">A fila ainda não foi configurada.</p>';return}
+  if(qState==='loading'&&!queue.length){$('info').textContent='Carregando a fila…';$('out').innerHTML='';return}
+  $('info').textContent=queue.length?plural(queue.length,'pessoa')+' na fila · atualiza sozinha para todos':'';
+  const warn=qState==='slow'?'<p class="note">Não consegui falar com a fila agora. Confira a internet; ela pode estar desatualizada.</p>':'';
+  if(!queue.length){$('out').innerHTML=warn+'<p class="empty">A fila está vazia. Ache uma música e toque em <b>Fila</b> para colocar.</p>';return}
+  $('out').innerHTML=warn+'<ul id="qlist">'+queue.map((q,i)=>`<li class="qi${i?'':' now'}"><div class="qn">${i+1}</div><div><div class="who">${esc(q.nome)}${i?'':'<span class="tag">Agora</span>'}</div><div class="qs"><b>${esc(q.t)}</b> · ${esc(q.a)}</div><div class="feat" style="font-size:13px">às ${esc(qTime(q.ts))}</div></div><div class="qc">${esc(q.c)}</div>${isOwner?`<button class="done" data-d="${esc(q.id)}">${i?'Tirar da fila':'Já cantou ✓'}</button>`:''}</li>`).join('')+'</ul>';
+}
+function setBadge(){$('fq').textContent=queue.length?queue.length+(queue.length===1?' pessoa':' pessoas'):'de todos'}
+function askQueue(c){
+  const s=songs.find(x=>x.c===c);if(!s)return;
+  if(!fs){toast('A fila não está disponível agora');return}
+  pending=s;$('dlgS').textContent=`${s.c} · ${s.t} · ${s.a}`;
+  try{$('nome').value=localStorage.getItem('vk-nome')||''}catch(e){}
+  $('dlg').hidden=false;$('nome').focus();
+}
+const closeDlg=()=>{$('dlg').hidden=true;pending=null};
+async function confirmQueue(){
+  const nome=$('nome').value.trim().slice(0,40);if(!nome){$('nome').focus();return}
+  const s=pending;if(!s)return;
+  try{localStorage.setItem('vk-nome',nome)}catch(e){}
+  $('ok').disabled=true;
+  try{await fb.addDoc(fb.collection(fs,'fila'),{nome,c:s.c,t:s.t.slice(0,80),a:s.a.slice(0,120),ts:fb.serverTimestamp()});closeDlg();toast(`${nome} está na fila com ${s.t}`)}
+  catch(e){toast('Não deu para colocar na fila. Confira a internet e tente de novo.')}
+  $('ok').disabled=false;
+}
+$('ok').addEventListener('click',confirmQueue);
+$('cancel').addEventListener('click',closeDlg);
+$('nome').addEventListener('keydown',e=>{if(e.key==='Enter')confirmQueue();if(e.key==='Escape')closeDlg()});
+$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')closeDlg()});
+async function removeQ(id,btn){btn.disabled=true;try{await fb.deleteDoc(fb.doc(fs,'fila',id))}catch(e){btn.disabled=false;toast('Só o anfitrião pode tirar da fila')}}
+// host login
+const drawHost=()=>{$('host').innerHTML=isOwner?'Anfitrião conectado · <button id="logout">Sair</button>':'<button id="login">Entrar como anfitrião</button>'};
+$('host').addEventListener('click',e=>{if(e.target.id==='login'){$('ldlg').hidden=false;$('lmail').focus()}if(e.target.id==='logout')fb.signOut(auth)});
+$('lcancel').addEventListener('click',()=>{$('ldlg').hidden=true});
+$('lform').addEventListener('submit',async e=>{e.preventDefault();$('lerr').textContent='';
+  try{await fb.signInWithEmailAndPassword(auth,$('lmail').value.trim(),$('lpass').value);$('lpass').value='';$('ldlg').hidden=true;toast('Você entrou como anfitrião')}
+  catch(err){$('lerr').textContent='E-mail ou senha errados.'}});
+(async()=>{
+  const cfg=window.VK_CONFIG;
+  if(!cfg||!cfg.apiKey||cfg.apiKey.startsWith('COLE')){qState='off';$('host').hidden=true;if(view==='fila')drawQueue();return}
+  try{
+    const V='https://www.gstatic.com/firebasejs/10.12.2/';
+    const [A,F,U]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-firestore.js'),import(V+'firebase-auth.js')]);
+    fb={...F,...U};const app=A.initializeApp(cfg);fs=F.getFirestore(app);auth=U.getAuth(app);
+  }catch(e){qState='slow';if(view==='fila')drawQueue();return}
+  fb.onAuthStateChanged(auth,u=>{isOwner=!!u;drawHost();if(view==='fila'&&!artist)drawQueue()});
+  const timer=setTimeout(()=>{if(qState==='loading'){qState='slow';if(view==='fila')drawQueue()}},10000);
+  fb.onSnapshot(fb.query(fb.collection(fs,'fila'),fb.orderBy('ts')),snap=>{
+    queue=snap.docs.map(d=>{const x=d.data({serverTimestamps:'estimate'})||{};return{id:d.id,nome:String(x.nome||'?'),c:String(x.c||''),t:String(x.t||''),a:String(x.a||''),ts:x.ts&&x.ts.toMillis?x.ts.toMillis():0}});
+    if(!snap.metadata.fromCache){qState='ok';clearTimeout(timer)}
+    setBadge();if(view==='fila'&&!artist)drawQueue();
+  },()=>{clearTimeout(timer);qState='slow';if(view==='fila')drawQueue()});
+})();
+const openArtist=a=>{artist=a;render();scrollTo({top:0})};
+let tm;
+$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(search,120)});
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')$('q').blur()});
+$('clr').addEventListener('click',()=>{$('q').value='';search();$('q').focus()});
+$('more').addEventListener('click',paint);
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;artist=null;render();if(view==='busca')$('q').focus()});
+$('abc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;view==='artistas'?letA=b.dataset.l:letM=b.dataset.l;saveUI();render()});
+$('artHits').addEventListener('click',e=>{const b=e.target.closest('button');if(b)openArtist(b.dataset.a)});
+$('pHead').addEventListener('click',e=>{if(e.target.closest('#back')){artist=null;render()}});
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1600)};
+$('out').addEventListener('click',async e=>{
+  const f=e.target.closest('.fav');
+  if(f){const c=+f.dataset.f;favs.has(c)?favs.delete(c):favs.add(c);saveFavs();f.setAttribute('aria-pressed',favs.has(c));toast(favs.has(c)?'Guardada nas favoritas':'Tirada das favoritas');return}
+  const q=e.target.closest('.add');
+  if(q){askQueue(+q.dataset.q);return}
+  const d=e.target.closest('.done');
+  if(d){removeQ(d.dataset.d,d);return}
+  const a=e.target.closest('[data-a]');
+  if(a){openArtist(a.dataset.a);return}
+  const c=e.target.closest('.cod');
+  if(c){try{await navigator.clipboard.writeText(c.dataset.c);toast('Código '+c.dataset.c+' copiado')}catch(err){toast('Código '+c.dataset.c)}}
+});
+fetch('songs.json').then(r=>r.json()).then(d=>{
+  songs=d.map(s=>(s.nt=norm(s.t),s.np=s.p.map(norm),s.k=[s.c,norm(s.a),...s.np,s.nt,norm(s.l)].join(' '),s));
+  const tmp=new Map();
+  for(const s of songs)for(const p of s.p){if(!tmp.has(p))tmp.set(p,[]);tmp.get(p).push(s)}
+  [...tmp.keys()].sort(cmp).forEach(k=>artists.set(k,tmp.get(k).sort((a,b)=>cmp(a.t,b.t))));
+  render();
+}).catch(()=>{$('info').textContent='Não foi possível carregar a lista. Recarregue a página.'});
+}
+</script>
+</body>
+</html>
